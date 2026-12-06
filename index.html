@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بحيرة ميدانكي: سجّل اهتمامك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one column of full-width bands; navy for structure, beige for reading, gold only as rules and marks */
+  --navy:#0E2340; --navy-mid:#1C3A5E; --gold:#A8842C; --gold-lt:#C9A957; --gold-pale:#E8D9AE;
+  --bg:#FAF7F1; --panel:#F1EADC; --line:#DFD5C1; --ink:#1E2A38; --muted:#6B7683; --white:#fff;
+  --display:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{direction:rtl;text-align:right;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.85}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:600;color:var(--navy);line-height:1.4;text-wrap:balance}
+a{color:inherit}
+.btn{display:inline-block;font-family:var(--display);font-weight:600;font-size:17px;background:var(--gold);color:var(--white);border:0;padding:13px 30px;cursor:pointer;text-decoration:none;border-radius:2px}
+.btn:hover{background:#8f6f22}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label.chip:focus-within{outline:3px solid var(--gold-lt);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+
+/* top bar */
+.top{background:var(--navy);color:var(--white)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.mark{font-family:var(--display);font-weight:600;font-size:19px;border-right:4px solid var(--gold);padding-right:12px}
+.mark small{display:block;font-family:var(--body);font-weight:400;font-size:12.5px;color:var(--gold-pale)}
+.top .btn{padding:8px 20px;font-size:15px}
+
+/* hero */
+.hero{background:var(--navy);color:var(--white)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:0;align-items:stretch;padding:0}
+.hero .txt{padding:46px 28px 42px 24px;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.eyebrow{font-size:14.5px;color:var(--gold-lt);font-weight:500}
+.hero h1{color:var(--white);font-size:clamp(30px,4.2vw,46px);font-weight:700;line-height:1.35}
+.hero h1 span{color:var(--gold-lt)}
+.hero p{color:#dfe5ee;max-width:34em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.hero .cta small{color:var(--gold-pale);font-size:14px}
+.hero .pic{position:relative;min-height:340px}
+.hero .pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border-bottom:1px solid var(--line)}
+.facts div{padding:16px 14px;text-align:center;border-top:3px solid var(--gold)}
+.facts div+div{border-right:1px solid var(--line)}
+.facts b{display:block;font-family:var(--display);font-weight:600;font-size:24px;color:var(--navy);line-height:1.3}
+.facts span{font-size:14.5px;color:var(--muted)}
+
+section{padding:54px 0}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.sec-h i{width:14px;height:14px;background:var(--gold);flex:none}
+.sec-h h2{font-size:clamp(23px,3vw,30px)}
+.lead{color:var(--muted);max-width:42em;margin-bottom:26px}
+
+/* video */
+.video{position:relative;background:var(--navy)}
+.video img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.82}
+.video .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--white);text-align:center;padding:16px}
+.video .play b{width:84px;height:84px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+.video .play b:before{content:"";border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #fff;margin-left:-6px}
+.video .play span{font-family:var(--display);font-weight:600;font-size:20px}
+.video .play small{background:rgba(14,35,64,.85);padding:3px 12px;font-size:13.5px;color:var(--gold-pale)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.card div{padding:16px 18px 18px;border-top:3px solid var(--gold)}
+.card h3{font-size:19px;margin-bottom:4px}
+.card p{font-size:15.5px;color:#3d4957;line-height:1.75}
+
+/* why */
+.why{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:n}
+.why li{counter-increment:n;background:var(--bg);padding:20px 18px;border-top:3px solid var(--gold)}
+.why li:before{content:counter(n);display:flex;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--gold-lt);font-family:var(--display);font-weight:600;align-items:center;justify-content:center;margin-bottom:10px}
+.why h3{font-size:18px;margin-bottom:4px}
+.why p{font-size:15.5px;line-height:1.75;color:#3d4957}
+
+/* form */
+.formbox{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--navy);padding:26px 24px 24px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.steps div{font-family:var(--display);font-size:14.5px;font-weight:500;color:var(--muted);padding-bottom:8px;border-bottom:4px solid var(--line)}
+.steps div.on{color:var(--navy);border-color:var(--gold)}
+.steps div.done{color:var(--navy);border-color:var(--navy)}
+fieldset{border:0;margin-bottom:24px;min-width:0}
+legend,label.lb{font-family:var(--display);font-weight:600;color:var(--navy);font-size:17px;margin-bottom:10px;display:block}
+legend em,label.lb em{font-style:normal;color:#a33a2c}
+legend small,label.lb small{font-family:var(--body);font-weight:400;color:var(--muted);font-size:14px;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+label.chip{position:relative;cursor:pointer}
+label.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+label.chip span{display:block;padding:9px 16px;border:1.5px solid var(--line);background:var(--bg);font-size:15.5px;border-radius:2px;line-height:1.6}
+label.chip input:checked+span{background:var(--navy);border-color:var(--navy);color:var(--white)}
+label.chip:hover span{border-color:var(--navy-mid)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+input[type=text],select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px}
+textarea{min-height:84px;resize:vertical}
+.nav{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.err{color:#a33a2c;font-size:15px;min-height:1.6em}
+.step{display:none}.step.on{display:block}
+.done-box{display:none;text-align:center;padding:30px 10px}
+.done-box.on{display:block}
+.done-box h3{font-size:24px;margin-bottom:8px}
+.note{background:var(--panel);border-right:3px solid var(--gold);padding:10px 16px;font-size:14.5px;color:#3d4957;margin-top:16px}
+.hide{display:none}
+
+.close{position:relative;background:var(--navy);color:var(--white);text-align:center}
+.close img{width:100%;max-height:420px;object-fit:cover;opacity:.55}
+.close div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+.close h2{color:var(--white);font-size:clamp(22px,3.4vw,34px)}
+footer{background:var(--navy);color:var(--gold-pale);font-size:13.5px;padding:18px 0;border-top:1px solid var(--navy-mid);line-height:1.8}
+
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero .pic{min-height:230px;order:-1}
+  .hero .txt{padding:30px 20px 34px}
+  .cards,.why ol,.row{grid-template-columns:1fr}
+  .facts b{font-size:19px}.facts span{font-size:13px}
+  section{padding:40px 0}
+  .formbox{padding:20px 16px}
+  .steps div{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="mark">بحيرة ميدانكي<small>وجهة سكنية وسياحية قرب عفرين</small></div>
+  <a class="btn" href="#register">سجّل اهتمامك</a>
+</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">التسجيل المبكر مفتوح الآن</div>
+      <h1>بيتك على البحيرة، <span>قبل أن يُفتح الباب للجميع</span></h1>
+      <p>على ضفاف بحيرة ميدانكي، بين الجبل والماء، تُبنى وجهة سكنية وسياحية متكاملة: واجهة مائية ومرسى، فلل وشقق بإطلالة مفتوحة، فندق ومرافق ترفيهية وحدائق.</p>
+      <div class="cta">
+        <a class="btn" href="#register">سجّل اهتمامك في ثلاث دقائق</a>
+        <small>مجاناً وبلا أي التزام</small>
+      </div>
+    </div>
+    <div class="pic"><img src="cover_hi.jpg" alt="تصور عام للمشروع على ضفة بحيرة ميدانكي"></div>
+  </div>
+  <div class="facts">
+    <div><b>59 كم</b><span>من مدينة حلب</span></div>
+    <div><b>14 كم</b><span>طول البحيرة</span></div>
+    <div><b>6 سنوات</b><span>مدة تنفيذ المشروع على مراحل</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h"><i></i><h2>شاهد المكان كما نتخيله</h2></div>
+    <p class="lead">ثلاثون ثانية تأخذك من الواجهة المائية إلى الحدائق والمرسى.</p>
+    <div class="video">
+      <img src="night.jpg" alt="تصور ليلي للواجهة المائية">
+      <div class="play"><b></b><span>الفيديو التعريفي</span><small>يُضاف ملف الفيديو عند رفع الصفحة على موقعها النهائي</small></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><i></i><h2>ماذا ستجد هناك</h2></div>
+    <p class="lead">مجتمع كامل لا مجرد مبانٍ: سكن وضيافة وترفيه وطبيعة في مكان واحد.</p>
+    <div class="cards">
+      <div class="card"><img src="marina.jpg" alt="تصور للواجهة المائية والمرسى"><div><h3>الواجهة المائية والمرسى</h3><p>ممشى على البحيرة، مرسى للقوارب، ومطاعم ومقاهٍ مطلة على الماء.</p></div></div>
+      <div class="card"><img src="club.jpg" alt="تصور للنادي والمرافق"><div><h3>نادٍ ومرافق للعائلة</h3><p>مسابح وملاعب وصالات، ومساحات يلتقي فيها الجيران.</p></div></div>
+      <div class="card"><img src="ent.jpg" alt="تصور لمنطقة الترفيه"><div><h3>ترفيه لكل الأعمار</h3><p>منطقة ألعاب وفعاليات تجعل المكان حياً طوال العام.</p></div></div>
+      <div class="card"><img src="park.jpg" alt="تصور للحدائق والمدرجات الخضراء"><div><h3>حدائق ومدرجات خضراء</h3><p>مسارات مشي وحدائق بين البيوت، تحافظ على طبيعة المكان وزيتونه.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="sec-h"><i></i><h2>لماذا تسجّل اهتمامك الآن</h2></div>
+    <p class="lead">المشروع في مرحلة التصميم، وهذا هو الوقت الذي يكون لرأيك فيه أثر.</p>
+    <ol>
+      <li><h3>أولوية الاختيار</h3><p>المسجّلون مبكراً أول من نتواصل معهم عند فتح باب الحجز، قبل الإعلان العام.</p></li>
+      <li><h3>خطة دفع تناسبك</h3><p>نصمم الدفعات ومددها بناءً على ما تخبرنا به في هذه الاستمارة.</p></li>
+      <li><h3>وحدات كما تريدها</h3><p>المساحات والأنواع التي يطلبها المسجّلون هي التي تدخل في المخطط.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="register">
+  <div class="wrap" style="max-width:860px">
+    <div class="sec-h"><i></i><h2>سجّل اهتمامك</h2></div>
+    <p class="lead">ثلاث خطوات قصيرة. لا دفع ولا التزام، وبياناتك تُستخدم للدراسة والتواصل معك فقط.</p>
+
+    <div class="formbox">
+      <div class="steps" id="steps"><div class="on">1. ماذا تريد</div><div>2. كيف يناسبك الدفع</div><div>3. من أنت</div></div>
+
+      <form id="f" novalidate>
+        <div class="step on" data-step="0">
+          <fieldset data-q="4" data-req><legend>ما غرضك الأساسي من الشراء؟ <em>*</em></legend><div class="chips" data-type="radio" data-opts="سكن دائم|بيت للعطلات والصيف|استثمار وتأجير|لم أقرر بعد"></div></fieldset>
+          <fieldset data-q="5" data-req><legend>ما نوع الوحدة الذي يهمك؟ <em>*</em><small>يمكن اختيار أكثر من واحد</small></legend><div class="chips" data-type="checkbox" data-opts="شقة بغرفة أو غرفتين|شقة بثلاث غرف أو أكثر|شاليه على البحيرة|فيلا|قطعة أرض مخدومة"></div></fieldset>
+          <fieldset data-q="6" data-req><legend>ميزانيتك التقريبية <em>*</em></legend><div class="chips" data-type="radio" data-opts="أقل من 75 ألف دولار|من 75 إلى 125 ألف دولار|من 125 إلى 200 ألف دولار|من 200 إلى 350 ألف دولار|أكثر من 350 ألف دولار"></div></fieldset>
+        </div>
+
+        <div class="step" data-step="1">
+          <fieldset data-q="7" data-req><legend>الدفعة الأولى التي تستطيع دفعها عند التعاقد <em>*</em></legend><div class="chips" data-type="radio" data-opts="5% من قيمة الوحدة|10%|20%|30% أو أكثر"></div></fieldset>
+          <fieldset data-q="8" data-req><legend>مدة التقسيط التي تناسبك <em>*</em></legend><div class="chips" data-type="radio" data-opts="سنتان|ثلاث سنوات|أربع سنوات|خمس سنوات أو أكثر|أدفع نقداً"></div></fieldset>
+          <fieldset data-q="9" data-req><legend>متى تتوقع أن تكون جاهزاً للشراء؟ <em>*</em></legend><div class="chips" data-type="radio" data-opts="خلال 6 أشهر|خلال سنة|خلال سنتين|مهتم لكن بلا موعد محدد"></div></fieldset>
+          <fieldset data-q="10" data-req data-max="3"><legend>ما أهم ثلاثة عوامل في قرارك؟ <em>*</em><small>اختر حتى ثلاثة</small></legend><div class="chips" data-type="checkbox" data-opts="الإطلالة على البحيرة|السعر وخطة الدفع|الأمان والاستقرار|الخدمات (مدرسة، مركز صحي، تسوق)|سهولة الوصول من حلب والمطار|العائد الاستثماري|سمعة المطوّر"></div></fieldset>
+          <fieldset data-q="11" data-req id="q-fund"><legend>هل تهتم بالمساهمة في المشروع بحصة استثمارية، بدل شراء وحدة أو معها؟ <em>*</em></legend><div class="chips" data-type="radio" data-opts="نعم|ربما، أحتاج تفاصيل أكثر|لا"></div></fieldset>
+          <fieldset data-q="12" id="q-amount" class="hide"><legend>ما المبلغ التقريبي للمساهمة؟ <small>اختياري</small></legend><div class="chips" data-type="radio" data-opts="أقل من 10 آلاف دولار|من 10 إلى 25 ألف دولار|من 25 إلى 50 ألف دولار|من 50 إلى 100 ألف دولار|أكثر من 100 ألف دولار"></div></fieldset>
+        </div>
+
+        <div class="step" data-step="2">
+          <fieldset data-q="0" data-req><legend>بلد الإقامة الحالي <em>*</em></legend><div class="chips" data-type="radio" data-opts="سوريا|تركيا|السعودية|الإمارات|دول الخليج الأخرى|ألمانيا|دول أوروبية أخرى|بلد آخر"></div></fieldset>
+          <div class="row">
+            <fieldset data-q="1"><label class="lb" for="city">مدينة الإقامة <small>اختياري</small></label><input type="text" id="city" autocomplete="address-level2"></fieldset>
+            <fieldset data-q="2" data-req><label class="lb" for="gov">المحافظة التي تنتمي إليها في سوريا <em>*</em></label>
+              <select id="gov"><option value="">اختر</option><option>حلب (المدينة)</option><option>ريف حلب</option><option>عفرين ومنطقتها</option><option>إدلب</option><option>دمشق وريفها</option><option>حمص</option><option>حماة</option><option>اللاذقية وطرطوس</option><option>محافظة أخرى</option><option>لست من سوريا</option></select></fieldset>
+          </div>
+          <fieldset data-q="3" data-req><legend>الفئة العمرية <em>*</em></legend><div class="chips" data-type="radio" data-opts="أقل من 30|30 إلى 39|40 إلى 49|50 إلى 59|60 فأكثر"></div></fieldset>
+          <div class="row">
+            <fieldset data-q="13"><label class="lb" for="nm">الاسم <small>اختياري</small></label><input type="text" id="nm" autocomplete="name"></fieldset>
+            <fieldset data-q="14"><label class="lb" for="ct">رقم واتساب أو البريد الإلكتروني <small>اختياري</small></label><input type="text" id="ct" dir="auto" autocomplete="tel"></fieldset>
+          </div>
+          <fieldset data-q="15" data-req><legend>هل توافق على أن نتواصل معك عند فتح باب التسجيل؟ <em>*</em></legend><div class="chips" data-type="radio" data-opts="نعم|لا"></div></fieldset>
+          <fieldset data-q="16"><label class="lb" for="nt">ملاحظات أو اقتراحات <small>اختياري</small></label><textarea id="nt"></textarea></fieldset>
+        </div>
+
+        <div class="err" id="err" role="alert"></div>
+        <div class="nav">
+          <button type="button" class="btn ghost" id="back" style="visibility:hidden">السابق</button>
+          <button type="button" class="btn" id="next">التالي</button>
+        </div>
+      </form>
+
+      <div class="done-box" id="done">
+        <h3 id="done-h">شكراً لك</h3>
+        <p id="done-p">وصل تسجيلك. سنتواصل معك عند فتح باب الحجز.</p>
+      </div>
+      <div class="note">هذه الاستمارة لقياس الاهتمام فقط، ولا تتضمن أي دفع أو حجز أو التزام من أي طرف.</div>
+    </div>
+  </div>
+</section>
+
+<div class="close">
+  <img src="night.jpg" alt="">
+  <div><h2>المكان الذي تعود إليه كل صيف، أو تسكنه كل يوم</h2><a class="btn" href="#register">سجّل اهتمامك</a></div>
+</div>
+
+<footer><div class="wrap">الصور تصورات تخيلية مفاهيمية للمشروع، والتفاصيل النهائية تُحدد في المخططات المعتمدة. هذه الصفحة لتسجيل الاهتمام فقط.</div></footer>
+
+<script>
+// Answers go to the Google Form below once it is published and this page is hosted on its own site.
+var CONFIG={
+  action:"https://docs.google.com/forms/d/1Yxf4QqJqPohHlWX-ptQy18bSpUGwYZQJ0_cry-R_ru8/formResponse",
+  entries:[1848235567,470905885,2032636202,1879828484,544831585,1630234931,350080193,1040268828,420700467,1441519050,84372771,621036846,1483563073,2055027272,1887410250,1069242241,943970428]
+};
+(function(){
+  var f=document.getElementById('f'), steps=[].slice.call(document.querySelectorAll('.step')), bar=document.getElementById('steps').children;
+  var next=document.getElementById('next'), back=document.getElementById('back'), err=document.getElementById('err'), cur=0;
+  // build chips from data-opts
+  [].forEach.call(document.querySelectorAll('.chips'),function(box){
+    var q=box.closest('fieldset').getAttribute('data-q'), type=box.getAttribute('data-type');
+    box.getAttribute('data-opts').split('|').forEach(function(o,i){
+      var l=document.createElement('label'); l.className='chip';
+      var inp=document.createElement('input'); inp.type=type; inp.name='q'+q; inp.value=o; inp.id='q'+q+'_'+i;
+      var s=document.createElement('span'); s.textContent=o; l.appendChild(inp); l.appendChild(s); box.appendChild(l);
+    });
+  });
+  // limit "top three" to three choices
+  [].forEach.call(document.querySelectorAll('fieldset[data-max]'),function(fs){
+    var max=+fs.getAttribute('data-max');
+    fs.addEventListener('change',function(e){ if(fs.querySelectorAll('input:checked').length>max){ e.target.checked=false; } });
+  });
+  // show the amount question only to people interested in a share
+  document.getElementById('q-fund').addEventListener('change',function(e){
+    document.getElementById('q-amount').classList.toggle('hide', e.target.value==='لا');
+  });
+  function value(fs){
+    var c=fs.querySelectorAll('.chips input:checked'); if(fs.querySelector('.chips')) return [].map.call(c,function(i){return i.value});
+    var el=fs.querySelector('input,select,textarea'); return el&&el.value.trim()?[el.value.trim()]:[];
+  }
+  function valid(i){
+    var bad=null;
+    [].forEach.call(steps[i].querySelectorAll('fieldset[data-req]'),function(fs){ if(!bad&&!value(fs).length) bad=fs; });
+    if(bad){ err.textContent='بقي سؤال إلزامي بلا إجابة: '+(bad.querySelector('legend,label.lb').childNodes[0].textContent.trim()); bad.scrollIntoView({block:'center'}); return false; }
+    err.textContent=''; return true;
+  }
+  function show(i){
+    cur=i; steps.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    [].forEach.call(bar,function(b,k){b.className=k===i?'on':(k<i?'done':'')});
+    back.style.visibility=i?'visible':'hidden'; next.textContent=i===steps.length-1?'أرسل تسجيلي':'التالي';
+    document.getElementById('register').scrollIntoView();
+  }
+  back.addEventListener('click',function(){ err.textContent=''; show(cur-1); });
+  next.addEventListener('click',function(){
+    if(!valid(cur)) return;
+    if(cur<steps.length-1){ show(cur+1); return; }
+    var body=new URLSearchParams();
+    [].forEach.call(f.querySelectorAll('fieldset[data-q]'),function(fs){
+      if(fs.classList.contains('hide')) return;
+      value(fs).forEach(function(v){ body.append('entry.'+CONFIG.entries[+fs.getAttribute('data-q')], v); });
+    });
+    next.disabled=true; next.textContent='جارٍ الإرسال';
+    fetch(CONFIG.action,{method:'POST',mode:'no-cors',body:body}).then(function(){ finish(true); }).catch(function(){ finish(false); });
+  });
+  function finish(sent){
+    f.style.display='none'; document.getElementById('steps').style.display='none';
+    if(!sent){ document.getElementById('done-h').textContent='هذه نسخة معاينة';
+      document.getElementById('done-p').textContent='الإجابات لم تُرسل. الإرسال يعمل بعد رفع الصفحة على موقعها النهائي ونشر الاستمارة.'; }
+    document.getElementById('done').classList.add('on');
+  }
+})();
+</script>
+</body>
+</html>
