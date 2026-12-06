@@ -128,6 +128,10 @@ footer{background:var(--navy);color:var(--gold-pale);font-size:13.5px;padding:18
   .steps div{font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.steps{grid-template-columns:repeat(2,1fr)}
+h3.blk{font-size:17px;color:var(--navy);background:var(--panel);border-right:3px solid var(--gold);padding:6px 14px;margin:6px 0 16px}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+fieldset[data-consent] label.chip span{background:var(--panel)}
 </style>
 </head>
 <body>
@@ -144,7 +148,7 @@ footer{background:var(--navy);color:var(--gold-pale);font-size:13.5px;padding:18
       <h1>بيت على البحيرة: <span>نريد رأيك قبل أن نرسمه</span></h1>
       <p>ندرس فكرة وجهة سكنية وسياحية على ضفاف بحيرة ميدانكي، بين الجبل والماء: واجهة مائية ومرسى، فلل وشقق بإطلالة مفتوحة، فندق ومرافق ترفيهية وحدائق. ما تراه هنا تصور أولي، ورأيك يحدد شكله.</p>
       <div class="cta">
-        <a class="btn" href="#register">شاركنا رأيك في ثلاث دقائق</a>
+        <a class="btn" href="#register">شاركنا رأيك في دقيقة</a>
         <small>استطلاع رأي بلا أي التزام</small>
       </div>
     </div>
@@ -153,7 +157,7 @@ footer{background:var(--navy);color:var(--gold-pale);font-size:13.5px;padding:18
   <div class="facts">
     <div><b>59 كم</b><span>من مدينة حلب</span></div>
     <div><b>14 كم</b><span>طول البحيرة</span></div>
-    <div><b>3 دقائق</b><span>مدة الاستطلاع</span></div>
+    <div><b>دقيقة واحدة</b><span>تكفي لتقول رأيك</span></div>
   </div>
 </header>
 
@@ -195,54 +199,73 @@ footer{background:var(--navy);color:var(--gold-pale);font-size:13.5px;padding:18
 <section id="register">
   <div class="wrap" style="max-width:860px">
     <div class="sec-h"><i></i><h2>شاركنا رأيك</h2></div>
-    <p class="lead">استطلاع من ثلاث خطوات قصيرة. لا دفع ولا حجز ولا التزام، وبياناتك تُستخدم لأغراض الدراسة فقط.</p>
+    <p class="lead">دقيقة واحدة تكفي. لا دفع ولا حجز ولا التزام، وبياناتك تُستخدم لأغراض الدراسة فقط.</p>
 
     <div class="formbox">
-      <div class="steps" id="steps"><div class="on">1. ما الذي يعجبك</div><div>2. ما الذي يناسبك</div><div>3. من أنت</div></div>
+      <div class="steps" id="steps"><div class="on">1. رأيك في دقيقة</div><div>2. تفاصيل تساعدنا (اختياري)</div></div>
 
       <form id="f" novalidate>
         <div class="step on" data-step="0">
-          <fieldset data-q="4" data-req><legend>لو قام المشروع، ما غرضك الأساسي من الشراء فيه؟ <em>*</em></legend><div class="chips" data-type="radio" data-opts="سكن دائم|بيت للعطلات والصيف|استثمار وتأجير|لم أقرر بعد"></div></fieldset>
-          <fieldset data-q="5" data-req><legend>ما نوع الوحدة الذي قد يهمك؟ <em>*</em><small>يمكن اختيار أكثر من واحد</small></legend><div class="chips" data-type="checkbox" data-opts="شقة بغرفة أو غرفتين|شقة بثلاث غرف أو أكثر|شاليه على البحيرة|فيلا|قطعة أرض مخدومة"></div></fieldset>
-          <fieldset data-q="6" data-req><legend>ميزانيتك التقريبية <em>*</em></legend><div class="chips" data-type="radio" data-opts="أقل من 75 ألف دولار|من 75 إلى 125 ألف دولار|من 125 إلى 200 ألف دولار|من 200 إلى 350 ألف دولار|أكثر من 350 ألف دولار"></div></fieldset>
+          <fieldset data-q="0" data-req><legend>هل تؤيد إقامة مشروع سياحي سكني على بحيرة ميدانكي؟ <em>*</em></legend><div class="chips" data-type="radio" data-opts="أؤيد|أؤيد بشروط|لا أؤيد"></div></fieldset>
+          <fieldset data-q="1" data-req id="q-part"><legend>لو قام المشروع، كيف قد تشارك فيه؟ <em>*</em></legend><div class="chips" data-type="radio" data-opts="شراء وحدة|المشاركة مساهماً في المشروع|الاثنان معاً|زائر فقط|لا أعرف بعد"></div></fieldset>
+          <div class="row">
+            <fieldset data-q="2" data-req><label class="lb" for="nm">الاسم <em>*</em></label><input type="text" id="nm" autocomplete="name"></fieldset>
+            <fieldset data-q="3" data-req data-phone><label class="lb" for="ct">رقم واتساب <em>*</em><small>مع رمز البلد</small></label><input type="text" id="ct" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="+963"></fieldset>
+          </div>
+          <fieldset data-q="4" data-req><legend>بلد الإقامة الحالي <em>*</em></legend><div class="chips" data-type="radio" data-opts="سوريا|تركيا|السعودية|الإمارات|دول الخليج الأخرى|ألمانيا|دول أوروبية أخرى|بلد آخر"></div></fieldset>
+          <fieldset data-q="5" data-req><label class="lb" for="gov">المحافظة التي تنتمي إليها في سوريا <em>*</em></label>
+            <select id="gov"><option value="">اختر</option><option>حلب (المدينة)</option><option>ريف حلب</option><option>عفرين ومنطقتها</option><option>إدلب</option><option>دمشق وريفها</option><option>حمص</option><option>حماة</option><option>اللاذقية وطرطوس</option><option>محافظة أخرى</option><option>لست من سوريا</option></select></fieldset>
+          <fieldset data-q="6" data-req data-consent><div class="chips" data-type="checkbox" data-opts="أوافق على استخدام إجاباتي بشكل مجمّع في دراسة تُعرض على الجهات المعنية"></div></fieldset>
         </div>
 
         <div class="step" data-step="1">
-          <fieldset data-q="7" data-req><legend>ما الدفعة الأولى التي تراها مناسبة لك؟ <em>*</em></legend><div class="chips" data-type="radio" data-opts="5% من قيمة الوحدة|10%|20%|30% أو أكثر"></div></fieldset>
-          <fieldset data-q="8" data-req><legend>مدة التقسيط التي تناسبك <em>*</em></legend><div class="chips" data-type="radio" data-opts="سنتان|ثلاث سنوات|أربع سنوات|خمس سنوات أو أكثر|أدفع نقداً"></div></fieldset>
-          <fieldset data-q="9" data-req><legend>متى قد تفكر في الشراء؟ <em>*</em></legend><div class="chips" data-type="radio" data-opts="خلال 6 أشهر|خلال سنة|خلال سنتين|مهتم لكن بلا موعد محدد"></div></fieldset>
-          <fieldset data-q="10" data-req data-max="3"><legend>ما أهم ثلاثة عوامل في قرارك؟ <em>*</em><small>اختر حتى ثلاثة</small></legend><div class="chips" data-type="checkbox" data-opts="الإطلالة على البحيرة|السعر وخطة الدفع|الأمان والاستقرار|الخدمات (مدرسة، مركز صحي، تسوق)|سهولة الوصول من حلب والمطار|العائد الاستثماري|سمعة المطوّر"></div></fieldset>
-
-        </div>
-
-        <div class="step" data-step="2">
-          <fieldset data-q="0" data-req><legend>بلد الإقامة الحالي <em>*</em></legend><div class="chips" data-type="radio" data-opts="سوريا|تركيا|السعودية|الإمارات|دول الخليج الأخرى|ألمانيا|دول أوروبية أخرى|بلد آخر"></div></fieldset>
-          <div class="row">
-            <fieldset data-q="1"><label class="lb" for="city">مدينة الإقامة <small>اختياري</small></label><input type="text" id="city" autocomplete="address-level2"></fieldset>
-            <fieldset data-q="2" data-req><label class="lb" for="gov">المحافظة التي تنتمي إليها في سوريا <em>*</em></label>
-              <select id="gov"><option value="">اختر</option><option>حلب (المدينة)</option><option>ريف حلب</option><option>عفرين ومنطقتها</option><option>إدلب</option><option>دمشق وريفها</option><option>حمص</option><option>حماة</option><option>اللاذقية وطرطوس</option><option>محافظة أخرى</option><option>لست من سوريا</option></select></fieldset>
+          <div id="blk-buy">
+            <h3 class="blk">عن الوحدة التي قد تهمك</h3>
+            <fieldset data-q="7"><legend>ما غرضك الأساسي من الشراء؟</legend><div class="chips" data-type="radio" data-opts="سكن دائم|بيت للعطلات والصيف|استثمار وتأجير|لم أقرر بعد"></div></fieldset>
+            <fieldset data-q="8"><legend>ما نوع الوحدة الذي قد يهمك؟ <small>يمكن اختيار أكثر من واحد</small></legend><div class="chips" data-type="checkbox" data-opts="شقة بغرفة أو غرفتين|شقة بثلاث غرف أو أكثر|شاليه على البحيرة|فيلا|قطعة أرض مخدومة"></div></fieldset>
+            <fieldset data-q="9"><legend>ميزانيتك التقريبية</legend><div class="chips" data-type="radio" data-opts="أقل من 75 ألف دولار|من 75 إلى 125 ألف دولار|من 125 إلى 200 ألف دولار|من 200 إلى 350 ألف دولار|أكثر من 350 ألف دولار"></div></fieldset>
+            <fieldset data-q="10"><legend>ما الدفعة الأولى التي تراها مناسبة لك؟</legend><div class="chips" data-type="radio" data-opts="5% من قيمة الوحدة|10%|20%|30% أو أكثر"></div></fieldset>
+            <fieldset data-q="11"><legend>مدة التقسيط التي تناسبك</legend><div class="chips" data-type="radio" data-opts="سنتان|ثلاث سنوات|أربع سنوات|خمس سنوات أو أكثر|أدفع نقداً"></div></fieldset>
+            <fieldset data-q="12"><legend>متى قد تفكر في الشراء؟</legend><div class="chips" data-type="radio" data-opts="خلال 6 أشهر|خلال سنة|خلال سنتين|مهتم لكن بلا موعد محدد"></div></fieldset>
+            <fieldset data-q="13" data-max="3"><legend>ما أهم ثلاثة عوامل في قرارك؟ <small>اختر حتى ثلاثة</small></legend><div class="chips" data-type="checkbox" data-opts="الإطلالة على البحيرة|السعر وخطة الدفع|الأمان والاستقرار|الخدمات والمرافق|سهولة الوصول من حلب والمطار|العائد الاستثماري|سمعة المطوّر"></div></fieldset>
           </div>
-          <fieldset data-q="3" data-req><legend>الفئة العمرية <em>*</em></legend><div class="chips" data-type="radio" data-opts="أقل من 30|30 إلى 39|40 إلى 49|50 إلى 59|60 فأكثر"></div></fieldset>
-          <div class="row">
-            <fieldset data-q="13"><label class="lb" for="nm">الاسم <small>اختياري</small></label><input type="text" id="nm" autocomplete="name"></fieldset>
-            <fieldset data-q="14"><label class="lb" for="ct">رقم واتساب أو البريد الإلكتروني <small>اختياري</small></label><input type="text" id="ct" dir="auto" autocomplete="tel"></fieldset>
+          <div id="blk-inv">
+            <h3 class="blk">عن المشاركة مساهماً</h3>
+            <fieldset data-q="14"><legend>بأي صفة قد تشارك؟</legend><div class="chips" data-type="radio" data-opts="فرد|شركة أو مؤسسة|صاحب أرض في منطقة البحيرة"></div></fieldset>
+            <fieldset data-q="15"><legend>المبلغ التقريبي الذي قد تشارك به</legend><div class="chips" data-type="radio" data-opts="أقل من 10 آلاف دولار|من 10 إلى 25 ألف دولار|من 25 إلى 50 ألف دولار|من 50 إلى 100 ألف دولار|من 100 إلى 500 ألف دولار|أكثر من 500 ألف دولار"></div></fieldset>
           </div>
-          <fieldset data-q="15" data-req><legend>هل توافق على أن نتواصل معك لإطلاعك على مستجدات الدراسة؟ <em>*</em></legend><div class="chips" data-type="radio" data-opts="نعم|لا"></div></fieldset>
-          <fieldset data-q="16"><label class="lb" for="nt">ملاحظات أو اقتراحات <small>اختياري</small></label><textarea id="nt"></textarea></fieldset>
+          <h3 class="blk">عن البحيرة والمنطقة</h3>
+          <fieldset data-q="16"><legend>كم مرة تزور البحيرة في السنة؟</legend><div class="chips" data-type="radio" data-opts="لم أزرها|مرة أو مرتان|من 3 إلى 10 مرات|أكثر من 10 مرات|أسكن قربها"></div></fieldset>
+          <fieldset data-q="17"><legend>ما الذي ينقص البحيرة اليوم؟ <small>يمكن اختيار أكثر من واحد</small></legend><div class="chips" data-type="checkbox" data-opts="طريق جيد|مطاعم ومقاهٍ|أماكن إقامة|أمان وإنقاذ على الماء|نظافة ومرافق عامة|ترفيه للأطفال"></div></fieldset>
+          <fieldset data-q="18"><legend>ما أكثر ما يهمك أن يراعيه المشروع؟ <small>يمكن اختيار أكثر من واحد</small></legend><div class="chips" data-type="checkbox" data-opts="فرص عمل لأهل المنطقة|بقاء الشاطئ مفتوحاً للناس|حماية البيئة وأشجار الزيتون|خدمات عامة للمنطقة|أسعار في متناول الناس"></div></fieldset>
+          <fieldset data-q="19"><legend>هل يهمك العمل في المشروع أو التوريد له؟</legend><div class="chips" data-type="radio" data-opts="نعم، أبحث عن فرصة عمل|نعم، مورّد أو مقاول|لا"></div></fieldset>
+          <h3 class="blk">عنك</h3>
+          <div class="row">
+            <fieldset data-q="20"><legend>الفئة العمرية</legend><div class="chips" data-type="radio" data-opts="أقل من 30|30 إلى 39|40 إلى 49|50 إلى 59|60 فأكثر"></div></fieldset>
+            <fieldset data-q="21"><label class="lb" for="city">مدينة الإقامة</label><input type="text" id="city" autocomplete="address-level2"></fieldset>
+          </div>
+          <fieldset data-q="22"><legend>هل توافق على أن نتواصل معك لإطلاعك على مستجدات الدراسة؟</legend><div class="chips" data-type="radio" data-opts="نعم|لا"></div></fieldset>
+          <fieldset data-q="23"><label class="lb" for="nt">ملاحظات أو اقتراحات</label><textarea id="nt"></textarea></fieldset>
         </div>
 
         <div class="err" id="err" role="alert"></div>
         <div class="nav">
-          <button type="button" class="btn ghost" id="back" style="visibility:hidden">السابق</button>
-          <button type="button" class="btn" id="next">التالي</button>
+          <span></span>
+          <button type="button" class="btn" id="next">أرسل رأيي</button>
         </div>
       </form>
 
+      <div class="done-box" id="mid">
+        <h3>وصل رأيك، شكراً لك</h3>
+        <p>إن كان عندك دقيقتان إضافيتان، فتفاصيلك تساعدنا كثيراً في رسم المشروع.</p>
+        <div class="acts"><button type="button" class="btn" id="more">أكمل التفاصيل</button><a class="btn ghost" id="share1" target="_blank" rel="noopener">أرسل الاستطلاع لمعارفك</a></div>
+      </div>
       <div class="done-box" id="done">
         <h3 id="done-h">شكراً لك</h3>
-        <p id="done-p">وصلت مشاركتك. رأيك يدخل في دراسة المشروع.</p>
+        <p id="done-p">وصلت مشاركتك كاملة. رأيك يدخل في دراسة المشروع.</p>
+        <div class="acts"><a class="btn" id="share2" target="_blank" rel="noopener">أرسل الاستطلاع لمعارفك</a></div>
       </div>
-      <div class="note">هذا استطلاع رأي لأغراض دراسة السوق. لا يتضمن أي عرض بيع أو حجز أو استثمار، ولا يُلزم أي طرف بشيء.</div>
+      <div class="note">هذا استطلاع رأي لأغراض دراسة السوق. لا يتضمن أي عرض بيع أو حجز أو استثمار، ولا يُلزم أي طرف بشيء. لا نعرض بيانات أي مشارك بمفرده، وتُستخدم النتائج مجمّعةً فقط.</div>
     </div>
   </div>
 </section>
@@ -255,15 +278,15 @@ footer{background:var(--navy);color:var(--gold-pale);font-size:13.5px;padding:18
 <footer><div class="wrap">الصور تصورات تخيلية مفاهيمية لفكرة قيد الدراسة، والتصاميم قيد الإعداد. تنفيذ المشروع مرهون باستكمال الدراسات والموافقات اللازمة. هذه الصفحة استطلاع رأي فقط.</div></footer>
 
 <script>
-// Answers go to the Google Form below once it is published and this page is hosted on its own site.
+// Answers go to a Google Form. Step 1 is sent on its own; step 2, if filled, is sent as a second row with the same phone number.
 var CONFIG={
-  action:"https://docs.google.com/forms/d/1Yxf4QqJqPohHlWX-ptQy18bSpUGwYZQJ0_cry-R_ru8/formResponse",
-  entries:[1848235567,470905885,2032636202,1879828484,544831585,1630234931,350080193,1040268828,420700467,1441519050,84372771,621036846,1483563073,2055027272,1887410250,1069242241,943970428]
+  action:"https://docs.google.com/forms/d/1g0RhVBHnMXry1V1r9962of7Mvndmybuix4NcCRfmeM0/formResponse",
+  entries:[1182371448,501822944,1464797022,631309749,1922794113,1229723986,804816858,1381632628,1520867990,481252504,1847156259,658484995,997532471,2013079479,534896557,722795355,1677462441,827001105,1594406739,1065816036,195703750,212235465,55210811,1275235447],
+  stage:752299176
 };
 (function(){
   var f=document.getElementById('f'), steps=[].slice.call(document.querySelectorAll('.step')), bar=document.getElementById('steps').children;
-  var next=document.getElementById('next'), back=document.getElementById('back'), err=document.getElementById('err'), cur=0;
-  // build chips from data-opts
+  var next=document.getElementById('next'), err=document.getElementById('err'), mid=document.getElementById('mid'), done=document.getElementById('done'), cur=0;
   [].forEach.call(document.querySelectorAll('.chips'),function(box){
     var q=box.closest('fieldset').getAttribute('data-q'), type=box.getAttribute('data-type');
     box.getAttribute('data-opts').split('|').forEach(function(o,i){
@@ -272,45 +295,66 @@ var CONFIG={
       var s=document.createElement('span'); s.textContent=o; l.appendChild(inp); l.appendChild(s); box.appendChild(l);
     });
   });
-  // limit "top three" to three choices
   [].forEach.call(document.querySelectorAll('fieldset[data-max]'),function(fs){
     var max=+fs.getAttribute('data-max');
     fs.addEventListener('change',function(e){ if(fs.querySelectorAll('input:checked').length>max){ e.target.checked=false; } });
   });
+  var url=location.origin+location.pathname;
+  var wa='https://wa.me/?text='+encodeURIComponent('ندرس فكرة مشروع سياحي سكني على بحيرة ميدانكي ونريد رأيك في دقيقة: '+url);
+  document.getElementById('share1').href=wa; document.getElementById('share2').href=wa;
   function value(fs){
-    var c=fs.querySelectorAll('.chips input:checked'); if(fs.querySelector('.chips')) return [].map.call(c,function(i){return i.value});
+    if(fs.querySelector('.chips')) return [].map.call(fs.querySelectorAll('.chips input:checked'),function(i){return i.value});
     var el=fs.querySelector('input,select,textarea'); return el&&el.value.trim()?[el.value.trim()]:[];
   }
-  function valid(i){
-    var bad=null;
-    [].forEach.call(steps[i].querySelectorAll('fieldset[data-req]'),function(fs){ if(!bad&&!value(fs).length) bad=fs; });
-    if(bad){ err.textContent='بقي سؤال إلزامي بلا إجابة: '+(bad.querySelector('legend,label.lb').childNodes[0].textContent.trim()); bad.scrollIntoView({block:'center'}); return false; }
+  function label(fs){ var l=fs.querySelector('legend,label.lb'); return l?l.childNodes[0].textContent.trim():'الموافقة على استخدام الإجابات'; }
+  function valid(){
+    var bad=null,msg='';
+    [].forEach.call(steps[0].querySelectorAll('fieldset[data-req]'),function(fs){
+      if(bad) return; var v=value(fs);
+      if(!v.length){ bad=fs; msg='بقي سؤال إلزامي بلا إجابة: '+label(fs); }
+      else if(fs.hasAttribute('data-phone') && v[0].replace(/[^0-9]/g,'').length<8){ bad=fs; msg='رقم واتساب غير مكتمل. اكتبه مع رمز البلد.'; }
+    });
+    if(bad){ err.textContent=msg; bad.scrollIntoView({block:'center'}); return false; }
     err.textContent=''; return true;
   }
-  function show(i){
-    cur=i; steps.forEach(function(s,k){s.classList.toggle('on',k===i)});
-    [].forEach.call(bar,function(b,k){b.className=k===i?'on':(k<i?'done':'')});
-    back.style.visibility=i?'visible':'hidden'; next.textContent=i===steps.length-1?'أرسل مشاركتي':'التالي';
-    document.getElementById('register').scrollIntoView();
-  }
-  back.addEventListener('click',function(){ err.textContent=''; show(cur-1); });
-  next.addEventListener('click',function(){
-    if(!valid(cur)) return;
-    if(cur<steps.length-1){ show(cur+1); return; }
+  function send(stage,cb){
     var body=new URLSearchParams();
     [].forEach.call(f.querySelectorAll('fieldset[data-q]'),function(fs){
-      if(fs.classList.contains('hide')) return;
+      if(fs.closest('.hide')) return;
       value(fs).forEach(function(v){ body.append('entry.'+CONFIG.entries[+fs.getAttribute('data-q')], v); });
     });
+    body.append('entry.'+CONFIG.stage, stage);
     next.disabled=true; next.textContent='جارٍ الإرسال';
-    fetch(CONFIG.action,{method:'POST',mode:'no-cors',body:body}).then(function(){ finish(true); }).catch(function(){ finish(false); });
-  });
-  function finish(sent){
-    f.style.display='none'; document.getElementById('steps').style.display='none';
-    if(!sent){ document.getElementById('done-h').textContent='هذه نسخة معاينة';
-      document.getElementById('done-p').textContent='الإجابات لم تُرسل. الإرسال يعمل بعد رفع الصفحة على موقعها النهائي ونشر الاستمارة.'; }
-    document.getElementById('done').classList.add('on');
+    fetch(CONFIG.action,{method:'POST',mode:'no-cors',body:body}).then(function(){ cb(true); }).catch(function(){ cb(false); });
   }
+  function preview(){ f.style.display='none'; mid.classList.remove('on'); document.getElementById('done-h').textContent='تعذّر الإرسال';
+    document.getElementById('done-p').textContent='لم تصل إجاباتك. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.'; done.classList.add('on'); }
+  next.addEventListener('click',function(){
+    if(cur===0){
+      if(!valid()) return;
+      send('تسجيل سريع',function(ok){
+        if(!ok){ preview(); return; }
+        try{ localStorage.setItem('mdk_done','1'); }catch(e){}
+        f.style.display='none'; mid.classList.add('on'); document.getElementById('register').scrollIntoView();
+      });
+    } else {
+      send('مشاركة كاملة',function(ok){
+        if(!ok){ preview(); return; }
+        f.style.display='none'; document.getElementById('steps').style.display='none'; done.classList.add('on'); document.getElementById('register').scrollIntoView();
+      });
+    }
+  });
+  document.getElementById('more').addEventListener('click',function(){
+    var p=(value(document.getElementById('q-part'))[0]||'');
+    document.getElementById('blk-buy').classList.toggle('hide', p==='المشاركة مساهماً في المشروع'||p==='زائر فقط');
+    document.getElementById('blk-inv').classList.toggle('hide', !(p==='المشاركة مساهماً في المشروع'||p==='الاثنان معاً'));
+    cur=1; steps[0].classList.remove('on'); steps[1].classList.add('on'); bar[0].className='done'; bar[1].className='on';
+    mid.classList.remove('on'); f.style.display=''; next.disabled=false; next.textContent='أرسل التفاصيل';
+    document.getElementById('register').scrollIntoView();
+  });
+  // one participation per device
+  try{ if(localStorage.getItem('mdk_done')==='1'){ f.style.display='none'; document.getElementById('steps').style.display='none';
+    document.getElementById('done-h').textContent='سبق أن شاركت من هذا الجهاز'; document.getElementById('done-p').textContent='شكراً لك. وصلنا رأيك، ويسعدنا أن ترسل الاستطلاع لمعارفك.'; done.classList.add('on'); } }catch(e){}
 })();
 </script>
 </body>
